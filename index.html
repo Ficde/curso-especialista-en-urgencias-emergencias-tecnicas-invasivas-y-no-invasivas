@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - MOD Técnicas Invasivas y No Invasivas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 200px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo: Técnicas Invasivas y No Invasivas</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Bioseguridad, oximetría, accesos vasculares, sondajes, vías aéreas y farmacología prehospitalaria</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos de procedimientos, bioseguridad en emergencias, obstrucción de vía aérea, oximetría de pulso y tipos de accesos vasculares.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Complicaciones de succión, riesgos en accesos vasculares, interferencias en oximetría, contraindicaciones de sondas y errores en bioseguridad.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Manejo de obstrucciones reales, aplicación de escalas de SatO2, decisión de accesos en shock y de protocolos de intervención en campo.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Técnicas de inserción de cánulas, pasos para inyección IM/SC, confirmación de sondas gástricas y procedimiento de sondaje vesical.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            Object.values(audioFiles).forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'Clasificación de Procedimientos',
+                    title: 'Intervenciones Invasivas',
+                    instruction: 'Define las características de un procedimiento invasivo.',
+                    tutor: 'Considera el uso de herramientas que atraviesan la barrera de la piel.',
+                    explanation: 'Un procedimiento invasivo utiliza técnicas que <strong>invaden</strong> el cuerpo, habitualmente mediante <strong>instrumentos</strong> que <strong>punzan</strong> la piel.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['invad', 'punz', 'instrument', 'caracteristic', 'tecnic', 'cuerp', 'habitual', 'mediant', 'piel', 'procedimiento'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Normas de Protección',
+                    title: 'Definición de Bioseguridad',
+                    instruction: 'Explica el propósito principal de la bioseguridad en el entorno sanitario.',
+                    tutor: 'El objetivo es la contención de riesgos para el personal y el paciente.',
+                    explanation: 'La bioseguridad aplica conocimientos para <strong>prevenir</strong> la <strong>exposición</strong> a agentes <strong>infecciosos</strong> o patógenos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['prevenir', 'exposic', 'infeccios', 'bioseguridad', 'aplic', 'conocimient', 'agent', 'patogen', 'entorn', 'sanitari'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Seguridad Biológica',
+                    title: 'Líquidos de Precaución Universal',
+                    instruction: 'Selecciona los fluidos corporales considerados potencialmente infectantes.',
+                    items: [
+                        { text: 'Sangre', correct: true },
+                        { text: 'Semen', correct: true },
+                        { text: 'Líquido cefalorraquídeo', correct: true },
+                        { text: 'Saliva no contaminada', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'No incluyas líquidos que solo son peligrosos si tienen sangre visible.',
+                    explanation: 'La <strong>sangre</strong>, el <strong>semen</strong> y el <strong>líquido</strong> cefalorraquídeo son fluidos de alto riesgo para la transmisión.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Valoración Respiratoria',
+                    title: 'Causas de Obstrucción',
+                    instruction: 'Menciona los factores que determinan la obstrucción de la vía aérea en pacientes inconscientes.',
+                    tutor: 'El principal obstáculo suele ser anatómico por pérdida de tono muscular.',
+                    explanation: 'La <strong>relajación</strong> de la <strong>lengua</strong> causa su <strong>desplazamiento</strong> posterior, bloqueando la faringe en el paciente inconsciente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['lengu', 'relajac', 'desplaz', 'caus', 'posterior', 'bloque', 'faring', 'pacient', 'inconscient', 'obstacul'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Monitoreo de Oxígeno',
+                    title: 'Rangos de Saturación',
+                    instruction: 'Completar la frase sobre los niveles de SatO2 en sangre.<br><br>La saturación por debajo de ___ % se considera hipoxemia, y debajo del ___ % es hipoxemia ___.',
+                    blanks: ['90', '80', 'severa'],
+                    tutor: 'Identifica los puntos de corte clínicos para el aporte de oxígeno.',
+                    explanation: 'Una saturación bajo <strong>90</strong> % indica hipoxemia, agravándose a <strong>severa</strong> cuando desciende del <strong>80</strong> %.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Canales de Administración',
+                    title: 'Vía Intramuscular',
+                    instruction: 'Describe la ventaja de la absorción por vía intramuscular según el tejido.',
+                    tutor: 'El flujo sanguíneo en esta zona determina la velocidad del efecto.',
+                    explanation: 'El tejido del <strong>músculo</strong> posee excelente <strong>irrigación</strong> sanguínea, logrando un efecto fármaco <strong>rápido</strong> y eficaz.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['muscul', 'irrigac', 'rapid', 'tejid', 'pose', 'excelent', 'sanguine', 'logr', 'efect', 'farmac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Dispositivos Respiratorios',
+                    title: 'Componentes de la Cánula Nasofaríngea',
+                    instruction: 'Identifica los elementos que componen este dispositivo de vía aérea.',
+                    items: [
+                        { text: 'Brida o cuello', correct: true },
+                        { text: 'Cánula', correct: true },
+                        { text: 'Punta o bisel', correct: true },
+                        { text: 'Balón de neumotaponamiento', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Este dispositivo no utiliza balones inflables para sellar la tráquea.',
+                    explanation: 'La <strong>brida</strong>, la <strong>cánula</strong> y el <strong>bisel</strong> permiten el paso de aire hacia la hipofaringe.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Soporte Circulatorio',
+                    title: 'Acceso Venoso Central',
+                    instruction: 'Detalla la ubicación anatómica donde debe quedar la punta de un catéter central.',
+                    tutor: 'Se sitúa en las grandes venas que llegan directamente al corazón.',
+                    explanation: 'La <strong>punta</strong> del catéter debe alojarse en el tercio proximal de la <strong>vena</strong> <strong>cava</strong> superior o inferior.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['punt', 'ven', 'cav', 'catet', 'deb', 'aloj', 'terci', 'proxim', 'superior', 'inferior'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Equipamiento de Succión',
+                    title: 'El Aspirador de Secreciones',
+                    instruction: 'Marca afirmaciones correctas sobre el funcionamiento del equipo de aspiración.',
+                    items: [
+                        { text: 'Utiliza presión positiva para empujar secreciones.', color: 'red' },
+                        { text: 'Posee un manómetro para indicar la presión.', color: 'green' },
+                        { text: 'El regulador permite seleccionar la fuerza de succión.', color: 'green' },
+                        { text: 'El filtro bacteriológico es opcional en el equipo.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El equipo se basa en la creación de vacío o presión negativa controlada.',
+                    explanation: 'El <strong>manómetro</strong> y el <strong>regulador</strong> permiten gestionar la presión negativa del <strong>aspirador</strong> para recolectar fluidos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Pruebas Periféricas',
+                    title: 'Llenado Capilar',
+                    instruction: 'Explica qué evalúa el tiempo de llenado capilar en el paciente.',
+                    tutor: 'Es una prueba rápida realizada usualmente en los lechos ungueales.',
+                    explanation: 'Esta prueba mide el <strong>flujo</strong> <strong>sanguíneo</strong> al <strong>tejido</strong> periférico para vigilar estados de deshidratación.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['fluj', 'sanguine', 'tejid', 'prueb', 'mid', 'periferic', 'vigil', 'estad', 'deshidratac', 'ungueal'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'Riesgos en Aspiración',
+                    title: 'Efectos de la Succión Prolongada',
+                    instruction: 'Argumenta por qué nunca se debe succionar por más de 15 segundos seguidos.',
+                    tutor: 'El procedimiento extrae no solo secreciones sino también gases vitales.',
+                    explanation: 'Exceder el tiempo de succión genera un <strong>déficit</strong> de <strong>oxígeno</strong> crítico en los <strong>pulmones</strong> del paciente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['deficit', 'oxigen', 'pulmon', 'exced', 'tiemp', 'succ', 'gener', 'critic', 'pacient', 'aspirac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Fallas en Monitoreo',
+                    title: 'Falsas Lecturas por Monóxido',
+                    instruction: 'Analiza por qué la intoxicación por CO altera el pulsioxímetro.',
+                    tutor: 'El gas se une a la sangre de una forma que engaña al sensor de luz.',
+                    explanation: 'El CO se une a la <strong>hemoglobina</strong> formando <strong>carboxihemoglobina</strong>, lo que produce un <strong>falso</strong> valor de saturación alta.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['hemoglobin', 'fals', 'carboxihemoglobin', 'co', 'un', 'form', 'produc', 'valor', 'saturac', 'alt'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Accidentes Laborales',
+                    title: 'Manejo de Pinchazos Accidentales',
+                    instruction: 'Identifica las acciones correctas tras sufrir una herida con material contaminado.',
+                    items: [
+                        { text: 'Retirar los guantes', correct: true },
+                        { text: 'Dejar sangrar la herida', correct: true },
+                        { text: 'Lavar con agua y jabón', correct: true },
+                        { text: 'Aplicar torniquete inmediato', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El objetivo es eliminar el patógeno mediante el flujo sanguíneo y limpieza mecánica.',
+                    explanation: 'Ante un <strong>pinchazo</strong>, se debe retirar el guante, dejar <strong>sangrar</strong> y realizar un <strong>lavado</strong> abundante.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Riesgo en Vía Aérea',
+                    title: 'Contraindicación de Cánula Nasal',
+                    instruction: 'Justifica por qué se prohíbe la cánula nasofaríngea en sospecha de fractura de base de cráneo.',
+                    tutor: 'La integridad ósea entre la nariz y el cerebro está comprometida.',
+                    explanation: 'Existe un alto <strong>riesgo</strong> de <strong>inserción</strong> accidental del dispositivo dentro de la <strong>cavidad</strong> craneal.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['riesg', 'inserc', 'cavidad', 'exist', 'alt', 'accidental', 'dispositiv', 'dentr', 'craneal', 'nasofaringe'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Complicaciones Vasculares',
+                    title: 'Extravasación en Acceso Intraóseo',
+                    instruction: 'Completar la frase sobre los riesgos de una mala colocación de la aguja IO.<br><br>La infiltración subcutánea puede derivar en síndrome ___ o ___ de la piel.',
+                    blanks: ['compartimental', 'necrosis'],
+                    tutor: 'El líquido a presión en un espacio cerrado daña tejidos y flujo sanguíneo.',
+                    explanation: 'Una extravasación IO puede causar síndrome <strong>compartimental</strong> y <strong>necrosis</strong> tisular por la presión de líquidos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Limitaciones Técnicas',
+                    title: 'Interferencias por Movimiento y Luz',
+                    instruction: 'Explica cómo los temblores y la luz solar afectan al oxímetro de pulso.',
+                    tutor: 'El dispositivo depende de haces de luz que atraviesan el tejido.',
+                    explanation: 'Los temblores dificultan al <strong>sensor</strong> la captación de señal, mientras la <strong>luz</strong> directa altera la <strong>lectura</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['sensor', 'lectur', 'luz', 'temblor', 'dificult', 'captac', 'señal', 'mientras', 'direct', 'alter'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Procedimientos Invasivos',
+                    title: 'Contraindicaciones del Sondaje Nasogástrico',
+                    instruction: 'Señala en qué condiciones está contraindicado el paso de una sonda por la nariz.',
+                    items: [
+                        { text: 'Fractura de base de cráneo', correct: true },
+                        { text: 'Varices esofágicas', correct: true },
+                        { text: 'Quemaduras por cáusticos', correct: true },
+                        { text: 'Desviación de tabique leve', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Considera lesiones previas en el tracto digestivo o estructuras óseas faciales.',
+                    explanation: 'La presencia de <strong>varices</strong>, fracturas óseas o <strong>quemaduras</strong> por ácidos prohíben el uso de la <strong>sonda</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Emergencias Cardíacas',
+                    title: 'Riesgos de la Pericardiocentesis',
+                    instruction: 'Mencioná dos complicaciones graves tras realizar una punción pericárdica.',
+                    tutor: 'El contacto de la aguja con estructuras cardíacas puede ser letal.',
+                    explanation: 'Se puede producir la <strong>laceración</strong> de una <strong>arteria</strong> <strong>coronaria</strong> o del miocardio durante la técnica.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['lacerac', 'arteri', 'coronari', 'pued', 'produc', 'miocardi', 'durant', 'tecnic', 'punci', 'pericardiocentesis'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Accesos Venosos',
+                    title: 'Desventajas del Acceso Periférico',
+                    instruction: 'Marca afirmaciones correctas sobre el uso de cánulas cortas en venas pequeñas.',
+                    items: [
+                        { text: 'Las cánulas de teflón son mal toleradas por los tejidos.', color: 'red' },
+                        { text: 'El poco flujo en venas periféricas facilita la tromboflebitis.', color: 'green' },
+                        { text: 'Las soluciones irritantes son ideales para vías periféricas.', color: 'red' },
+                        { text: 'La tromboflebitis aparece por el uso de soluciones concentradas.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La concentración del fármaco y el flujo venoso influyen en la inflamación local.',
+                    explanation: 'El bajo <strong>flujo</strong> facilita la <strong>tromboflebitis</strong> cuando se inyectan soluciones <strong>concentradas</strong> por vía periférica.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Valoración Urinaria',
+                    title: 'Error en Inflado de Balón Vesical',
+                    instruction: 'Analiza la consecuencia de inflar el balón de la sonda vesical antes de que entre por completo.',
+                    tutor: 'El globo debe quedar anclado solo en la cavidad de la vejiga.',
+                    explanation: 'Es de gran <strong>importancia</strong> evitar la <strong>inflación</strong> <strong>uretral</strong>, la cual ocurre si la sonda no ingresó totalmente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['inflac', 'uretral', 'importanci', 'gran', 'evit', 'ocurr', 'sond', 'ingres', 'total', 'vesical'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'Escena Respiratoria',
+                    title: 'Identificación de Obstrucción Parcial',
+                    instruction: 'Ante un paciente con respiración espontánea, ¿qué signos sugieren una obstrucción parcial de vía aérea?',
+                    tutor: 'Observa el esfuerzo muscular en el cuello y el tórax.',
+                    explanation: 'La presencia de <strong>estridor</strong>, <strong>cianosis</strong> y <strong>tiraje</strong> intercostal confirma que el paciente lucha por respirar.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['estridor', 'cianosis', 'tiraj', 'presenc', 'intercostal', 'confirm', 'pacient', 'luch', 'respir', 'obstrucc'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Intervención en Crisis',
+                    title: 'Elección de Maniobra de Apertura',
+                    instruction: 'Indica la conducta correcta según el estado del paciente para abrir vía aérea.',
+                    items: [
+                        { text: 'Usar frente-mentón si no hay sospecha de trauma cervical.', color: 'green' },
+                        { text: 'Aplicar triple maniobra si la extensión de cabeza no es suficiente.', color: 'green' },
+                        { text: 'Realizar elevación de mandíbula con pulgar en paciente consciente.', color: 'red' },
+                        { text: 'La triple maniobra busca la luxación mandibular.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La seguridad del auxiliador y la integridad cervical del paciente son prioritarias.',
+                    explanation: 'Se busca la <strong>luxación</strong> mandibular mediante la <strong>triple</strong> maniobra para liberar la <strong>via</strong> aérea obstruida.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Shock y Accesos',
+                    title: 'Decisión de Acceso Intraóseo',
+                    instruction: 'Describe en qué situación de campo un especialista debe optar por la vía IO antes que la periférica.',
+                    tutor: 'Piensa en el tiempo ahorrado cuando las venas no son visibles por hipotensión severa.',
+                    explanation: 'Ante un <strong>colapso</strong> circulatorio donde la vía periférica es <strong>inaccesible</strong>, se ahorran <strong>recursos</strong> usando el acceso intraóseo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['colaps', 'inaccesibl', 'recurs', 'ant', 'circulatori', 'vi', 'periferic', 'ahorr', 'us', 'intraoseo'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Insuficiencia Respiratoria',
+                    title: 'Candidatos a Ventilación No Invasiva (VMNI)',
+                    instruction: 'Identifica qué pacientes son aptos para recibir VMNI con máscara facial.',
+                    items: [
+                        { text: 'Edema agudo de pulmón cardiogénico', correct: true },
+                        { text: 'EPOC', correct: true },
+                        { text: 'Inmunocomprometidos conscientes', correct: true },
+                        { text: 'Paciente con vómitos abundantes', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'No utilices este método si el paciente tiene riesgo de aspiración o pérdida de consciencia.',
+                    explanation: 'La VMNI es eficaz en <strong>EPOC</strong> y edema de <strong>pulmón</strong> si se mantiene la <strong>consciencia</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Emergencia Torácica',
+                    title: 'Sospecha de Neumotórax a Tensión',
+                    instruction: 'Ante un paciente con disnea aguda y compromiso cardiopulmonar, ¿cuál es el objetivo de la toracocentesis?',
+                    tutor: 'El procedimiento busca aliviar la presión interna para ganar tiempo.',
+                    explanation: 'La técnica permite la <strong>descompresión</strong> de la <strong>cavidad</strong> pleural para compensar la <strong>disnea</strong> aguda.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['descompres', 'cavidad', 'disne', 'tecnic', 'permit', 'pleural', 'compens', 'agud', 'neumotorax', 'toracocentesis'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Taponamiento Cardíaco',
+                    title: 'Reconocimiento de Triada de Beck',
+                    instruction: 'Evalúa los signos que confirmarían la necesidad de una pericardiocentesis de urgencia.',
+                    items: [
+                        { text: 'Presencia de ruidos cardíacos muy fuertes.', color: 'red' },
+                        { text: 'Distensión de las venas yugulares.', color: 'green' },
+                        { text: 'Ausencia de pulso periférico.', color: 'green' },
+                        { text: 'Hipertensión arterial marcada.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El taponamiento limita el llenado cardíaco, afectando pulso y retorno venoso.',
+                    explanation: 'La <strong>distensión</strong> yugular y la ausencia de <strong>pulso</strong> periférico indican un <strong>taponamiento</strong> cardíaco inminente.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Procedimientos de Vacío',
+                    title: 'Aspiración en el Campo',
+                    instruction: 'Explica qué debe hacer el especialista si el catéter de aspiración provoca tos o arcadas.',
+                    tutor: 'La irritación es común durante la técnica.',
+                    explanation: 'El especialista <strong>espera</strong> a que el paciente se <strong>recupere</strong> de la irritación antes de <strong>continuar</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['esper', 'recuper', 'continu', 'especialist', 'pacient', 'irritac', 'ant', 'catet', 'aspirac', 'tos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Casos Especiales IO',
+                    title: 'Sitios de Punción según Edad',
+                    instruction: 'Marca los lugares correctos para acceso intraóseo en adultos y mayores de 6 años.',
+                    items: [
+                        { text: 'Tibia distal (maléolo interno)', correct: true },
+                        { text: 'Esternón (si no hay RCP)', correct: true },
+                        { text: 'Tibia proximal en la cara interna', correct: false },
+                        { text: 'Fémur distal', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Diferencia los sitios recomendados para neonatos de los recomendados para adultos.',
+                    explanation: 'En adultos se prefiere la <strong>tibia</strong> distal o el <strong>esternón</strong> para la inserción del <strong>catéter</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Diagnóstico por Sonda',
+                    title: 'Origen de Hemorragia Digestiva',
+                    instruction: 'Describe cómo ayuda la sonda nasogástrica ante un sangrado gastrointestinal.',
+                    tutor: 'La sonda permite observar la ubicación del sangrado según el contenido aspirado.',
+                    explanation: 'El uso de la sonda permite <strong>diferenciar</strong> si la <strong>hemorragia</strong> tiene un <strong>origen</strong> alto o bajo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['diferenci', 'origen', 'hemorrag', 'us', 'sond', 'permit', 'alt', 'baj', 'gastrointestinal', 'diagnostico'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Seguridad del Paciente',
+                    title: 'Prevención de Parafimosis',
+                    instruction: 'Indica la conducta tras realizar un sondaje vesical en un varón no circuncidado.',
+                    items: [
+                        { text: 'Se debe dejar el prepucio retraído para higiene.', color: 'red' },
+                        { text: 'El prepucio debe volver a su posición anatómica.', color: 'green' },
+                        { text: 'No es necesario mover el prepucio durante la técnica.', color: 'red' },
+                        { text: 'Colocar el prepucio evita la estrangulación del glande.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La posición anatómica previene complicaciones circulatorias locales.',
+                    explanation: 'Tras el <strong>sondaje</strong>, es vital colocar el <strong>prepucio</strong> en su posición para evitar la <strong>parafimosis</strong>.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'Técnica de Vía Aérea',
+                    title: 'Pasos para Cánula Orofaríngea',
+                    instruction: 'Selecciona los pasos correctos para la inserción de un tubo de Guedel.',
+                    items: [
+                        { text: 'Colocar convexidad hacia la lengua', correct: true },
+                        { text: 'Girar el tubo 180° al avanzar', correct: true },
+                        { text: 'Evaluar permeabilidad final', correct: true },
+                        { text: 'Insertar con bisel hacia el tabique', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La técnica requiere una rotación completa para pasar por encima de la lengua.',
+                    explanation: 'Se inserta el <strong>tubo</strong> con la curvatura hacia abajo y luego se realiza un <strong>giro</strong> de <strong>180°</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Administración de Fármacos',
+                    title: 'Inyección Intramuscular en Glúteo',
+                    instruction: 'Describe cómo delimitar la zona dorsoglútea para una inyección segura.',
+                    tutor: 'Divide el glúteo en cuatro áreas imaginarias.',
+                    explanation: 'La punción se realiza en el <strong>cuadrante</strong> superior <strong>externo</strong> para evitar lesionar el <strong>nervio</strong> ciático.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cuadrant', 'extern', 'nervi', 'punci', 'realiz', 'superior', 'evit', 'lesionar', 'ciatic', 'gluteo'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Medición de Dispositivos',
+                    title: 'Tamaño de Cánula Orofaríngea',
+                    instruction: 'Completar la frase sobre la elección del tamaño correcto de la cánula de Guedel.<br><br>El extremo proximal debe estar en la ___ y el extremo distal debe llegar al ___ de la ___.',
+                    blanks: ['comisura labial', 'lóbulo', 'oreja'],
+                    tutor: 'Mide el dispositivo sobre la mejilla del paciente antes de insertarlo.',
+                    explanation: 'La medida va desde la <strong>comisura</strong> hasta el <strong>lóbulo</strong> de la <strong>oreja</strong> para asegurar el tamaño.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Vía Subcutánea',
+                    title: 'Técnica de Inyección SC',
+                    instruction: 'Marca afirmaciones correctas sobre la aplicación de medicación subcutánea.',
+                    items: [
+                        { text: 'Se debe tomar un pliegue de 2.5 cm de piel y grasa.', color: 'green' },
+                        { text: 'El ángulo siempre debe ser de 15°.', color: 'red' },
+                        { text: 'Se puede usar un ángulo de 90° si hay tejido graso suficiente.', color: 'green' },
+                        { text: 'Se debe inyectar el medicamento muy rápido.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La formación del pliegue asegura que el fármaco no llegue al músculo.',
+                    explanation: 'Tomar un <strong>pliegue</strong> de <strong>grasa</strong> e inyectar en <strong>ángulo</strong> de 90° asegura la correcta vía subcutánea.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Verificación de Sondas',
+                    title: 'Confirmación Nasogástrica',
+                    instruction: 'Describe el método más confiable para confirmar que la sonda está en el estómago.',
+                    tutor: 'Es una maniobra que extrae líquido para verificar la ubicación.',
+                    explanation: 'La <strong>aspiración</strong> lenta de <strong>contenido</strong> <strong>gástrico</strong> positivo confirma que la sonda no está en vía aérea.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['aspirac', 'contenid', 'gastric', 'lent', 'positiv', 'confirm', 'sond', 'esta', 'vi', 'aere'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Acceso Venoso',
+                    title: 'Procedimiento de Venopunción Periférica',
+                    instruction: 'Identifica los pasos secuenciales para canalizar una vena.',
+                    items: [
+                        { text: 'Colocar la ligadura', correct: true },
+                        { text: 'Desinfectar con alcohol', correct: true },
+                        { text: 'Retirar ligadura tras retorno venoso', correct: true },
+                        { text: 'Pinchar en ángulo de 90°', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El ángulo de entrada es mucho más agudo que en una inyección intramuscular.',
+                    explanation: 'Tras desinfectar y lograr retorno, se retira la <strong>ligadura</strong> e introduce el <strong>medicamento</strong> por la <strong>vena</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Inmovilidad de Dispositivos',
+                    title: 'Fijación de Sonda Nasogástrica',
+                    instruction: 'Explica por qué la sonda debe fijarse también a la ropa del paciente.',
+                    tutor: 'Evita que el movimiento del cuerpo tire directamente de la nariz.',
+                    explanation: 'Fijarla a la bata ayuda a <strong>disminuir</strong> la <strong>tensión</strong> y evita la <strong>tracción</strong> dolorosa en la nariz.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['disminu', 'tension', 'tracc', 'fijar', 'bat', 'ayud', 'evit', 'doloros', 'nariz', 'sond'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Procedimiento IO',
+                    title: 'Técnica de Inserción Intraósea',
+                    instruction: 'Marca las acciones correctas para colocar una aguja en la cavidad medular.',
+                    items: [
+                        { text: 'Realizar movimientos rotatorios para traspasar el hueso.', color: 'green' },
+                        { text: 'Dejar el estilete puesto durante la infusión de líquidos.', color: 'red' },
+                        { text: 'Aspirar material medular para confirmar ubicación.', color: 'green' },
+                        { text: 'La desaparición de resistencia indica que entró al hueso.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La fuerza necesaria es considerable para vencer la placa ósea.',
+                    explanation: 'Los movimientos <strong>rotatorios</strong> y la pérdida de <strong>resistencia</strong> confirman el ingreso a la cavidad <strong>medular</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Cuidados Vesicales',
+                    title: 'Confirmación de Sonda en Vejiga',
+                    instruction: '¿Qué señal práctica confirma que la sonda vesical se encuentra correctamente instalada?',
+                    tutor: 'Es un indicador visual inmediato del drenaje.',
+                    explanation: 'La <strong>salida</strong> de <strong>orina</strong> por el catéter <strong>confirma</strong> visualmente su ubicación dentro de la vejiga.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['salid', 'orin', 'confirm', 'catet', 'visual', 'ubicac', 'dentr', 'vejig', 'sond', 'vesical'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Técnicas de Sondaje',
+                    title: 'Clasificación de Técnicas de Inserción',
+                    instruction: 'Clasifica las técnicas de sondaje vesical según el nivel de asepsia.',
+                    items: [
+                        { text: 'Técnica estéril (quirófano)', correct: true },
+                        { text: 'Técnica aséptica (prehospitalario)', correct: true },
+                        { text: 'Técnica limpia (domicilios)', correct: true },
+                        { text: 'Técnica invasiva (aspiración)', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Se diferencian por el uso de guantes y material estéril según el entorno.',
+                    explanation: 'Las técnicas <strong>estéril</strong>, <strong>aséptica</strong> y <strong>limpia</strong> se aplican según la disponibilidad de recursos y entorno.'
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque de repaso.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                trafficAns = {};
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                let usedAnswers = [];
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisa tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>Sigamos adelante para aprender juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
